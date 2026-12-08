@@ -1,73 +1,26 @@
-# React + TypeScript + Vite
+# AppStation 前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+前端提供硬件状态、设置、录制、数据集和策略页面。路由见 [App.tsx](src/App.tsx)，HTTP 客户端见 [api/index.ts](src/api/index.ts)，连接与遥测状态见 [telemetry.ts](src/stores/telemetry.ts)。
 
-Currently, two official plugins are available:
+## 构建与预览
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+在新检出的仓库根目录运行以下命令。开发机需要 Node.js 和 npm，依赖版本由 [package-lock.json](package-lock.json) 固定。
 
-## React Compiler
+~~~powershell
+npm --prefix frontend ci
+npm --prefix frontend run build
+npm --prefix frontend run preview
+~~~
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+预览服务从 frontend/dist 加载生产构建，默认端口为 4173。页面使用后端服务获取实时状态。联调测试 HAL 或启动工控机完整栈时，使用[工作站启动入口](../README.md)。
 
-## Expanding the ESLint configuration
+## 常用检查
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+~~~powershell
+npm --prefix frontend run typecheck
+npm --prefix frontend test -- src/App.test.tsx
+npm --prefix frontend test -- src/views/ApiEntrySafety.test.tsx
+npm --prefix frontend run lint
+~~~
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+可用命令见 [package.json](package.json)。开发命令 npm run dev 会先构建，再通过 [serve-dist.mjs](scripts/serve-dist.mjs) 在 5173 端口提供页面。修改连接生命周期、相机显示或控制状态时，可参考[前端验证流程](../docs/ai/frontend.md)。

@@ -21,7 +21,7 @@
 ## 原生程序与外部依赖
 
 - 修改 HAL 后，正式部署前必须同步构建并部署同源的 HalServer.exe 和 JodellGripperWorker.exe；native DDS binding 变更时同步重建。
-- capability 只上报已实现能力。当前本地 `hal-real/0.2` 未包含双阶段校准，不声明 `force_calibration_state_v1`。
+- capability 只上报已实现能力。当前 `hal-real/0.2` 源码（`hal/include/HalVersion.h`）已声明包含 `force_calibration_state_v1` 在内的 9 项 capability；部署机器的实际能力仍以运行中进程的 `/health` 报告为准。
 - 在隔离目录构建；明确 SDK/DDS 开关、编译目标和产物类型。无 SDK 骨架不是可部署的实机版本。
 - PR 需写明外部 act_deploy.py 的仓库和固定版本、依赖及参数契约；没有信息时标记未验证，不猜测兼容。
 - 不提交本机 runtime 配置、凭据、SDK/DLL、模型权重、运行二进制或临时产物。

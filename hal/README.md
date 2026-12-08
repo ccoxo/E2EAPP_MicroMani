@@ -1,51 +1,21 @@
 # AppStation HAL
 
-This is the Windows-only hardware access boundary for LTDMC motion cards and Omega.7 master hands.
+HAL 是微操作工作站的 Windows C++20 硬件执行层。[LTDMCDriver](src/LTDMCDriver.cpp) 驱动运动控制卡，[Omega7Driver](src/Omega7Driver.cpp) 读取主手，[NativeTeleopController](src/NativeTeleopController.cpp) 执行主从映射。Python 后端通过 [DdsHalClient](../backend/hal_client/dds_client.py) 发送命令并订阅状态。进程的 HTTP 接口用于本机健康诊断。
 
-中文说明：`hal` 是 AppStation 的本地硬件访问层。Python 后端不直接加载 `LTDMC.dll`、
-Force Dimension SDK 或 Jodell 夹爪 DLL，而是通过本地 HAL 服务访问真实硬件，
-从而把 vendor SDK、Windows API、线程和安全门控限制在一个清晰边界内。
+## 构建与部署
 
-Current status:
+在工控机上准备 MSVC x64、设备 SDK 和 Fast-DDS/Fast-CDR。核对[构建脚本](build_hal.cmd)中的工具链与库路径，以及[启动脚本](../scripts/start-hal.ps1)期望的运行时 DLL。仓库只提供源码，厂商文件需在部署机安装。
 
-- Builds without vendor SDKs as a deterministic skeleton.
-- Keeps Python Backend away from `LTDMC.dll` and Force Dimension SDK calls.
-- Provides the mapping, limit checks, and driver seams required before enabling real hardware.
+从仓库根目录执行下面的命令可运行脚本内的 ForceCoreTests，并在 `hal/build/` 生成 `HalServer.next.exe` 和 `JodellGripperWorker.next.exe` 两个候选程序。
 
-当前状态说明：
+~~~powershell
+.\hal\build_hal.cmd --build-only
+~~~
 
-- 无 vendor SDK 时仍可编译骨架，便于在开发机做接口验证。
-- 真实运动、Omega.7 主手读取和 Jodell 夹爪控制都集中在 C++ HAL 内。
-- 语义轴、软限位、急停、回零、teleop 目标续推和夹爪保护都在 HAL 边界执行。
+正式部署时配套更新同源构建的两份程序。变更原生 DDS 绑定时还要重建后端传输 DLL。构建入口、环境变量与本机共享内存要求见 [DDS 通信说明](../docs/dds-bridge.md)。服务启动后可用 [check-hal.ps1](../scripts/check-hal.ps1) 核对健康状态与能力。
 
-Real hardware build path:
+## 离线检查
 
-1. Install LTDMC and Force Dimension SDKs on the workstation.
-2. Add include/library paths in `CMakeLists.txt` or a local CMake preset.
-3. Configure with `-DAPPSTATION_ENABLE_VENDOR_SDKS=ON`.
-4. Implement the guarded SDK calls in `LTDMCDriver.cpp` and `Omega7Driver.cpp` where marked.
-5. Use the built-in Fast-DDS control plane for backend telemetry and commands; HTTP remains only as a local diagnostic surface.
+[CMake 配置](CMakeLists.txt)支持关闭厂商 SDK，在独立目录构建核心库和相应的离线测试目标。完整 HalServer 构建仍需要 Fast-DDS 头文件和库。离线目标与实机验收范围见 [HAL 验证流程](../docs/ai/hal.md)。
 
-真实硬件构建路径说明：
-
-1. 工作站需要先安装雷赛 LTDMC 与 Force Dimension SDK，并确认运行时 DLL 可被加载。
-2. `APPSTATION_ENABLE_VENDOR_SDKS=ON` 时会编译真实 SDK 调用；关闭时只保留可编译骨架。
-3. `LTDMCDriver.cpp` 负责控制卡、轴映射、限位和运动命令。
-4. `Omega7Driver.cpp` 负责 Omega.7 设备枚举、位姿读取和力输出开关。
-5. `NativeTeleopController.cpp` 负责主从映射、Kalman/意图权重、夹爪 teleop 和安全门控。
-
-The Python backend real-HAL path uses `DdsHalClient`; start it with `APPSTATION_HAL_MODE=real` and `APPSTATION_HAL_TRANSPORT=dds`.
-
-Local workstation runtime:
-
-- LTDMC runtime files are vendored under `hal/vendor/leishine`.
-- Force Dimension runtime DLLs are vendored under `hal/vendor/force_dimension`.
-- `HalServer.exe` should be started through `scripts/start-hal.ps1`; the script verifies `LTDMC.dll`, `dhd64.dll`, `drd64.dll`, and `jodellTool.dll` are present beside the executable and fails fast if `/health.ltdmc_ok` is false.
-- Use `scripts/check-hal.ps1` for a non-motion health check before manual axis testing.
-
-本地运行约定：
-
-- `HalServer.exe` 只监听本机回环地址，作为后端到真实硬件的进程边界。
-- 启动脚本会检查必要 DLL，避免运行时才在运动命令中暴露缺依赖问题。
-- 手动轴测试前先跑健康检查，再逐步执行伺服使能、回原点和小步 jog。
-- 急停会尽力停止所有轴并关闭伺服；回工作原点前必须确认急停状态已清除。
+执行侧限位、急停与遥操作的调用链见[运动执行架构](../docs/motion-executor-architecture.md)。数据侧顺序、部署约束和历史验证范围见[数据契约与部署说明](../docs/data-contract-and-deployment.md)。

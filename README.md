@@ -1,24 +1,32 @@
-# MicroMani / AppStation 代码阅读入口
+# MicroMani / AppStation
 
-本项目由 React 操作界面、Python FastAPI 后端和 Windows C++ HAL 组成，支持微操作硬件控制、Omega.7 遥操作、力监测与 LeRobot 数据录制。
+MicroMani 是双臂微操作工作站的软件。操作者可以在 React 界面查看运动与力反馈、使用 Omega.7 主手遥操作、录制 LeRobot 数据集并回放。FastAPI 后端管理配置、遥测、录制和策略接口，Windows C++ HAL 通过 DDS 接收控制命令，执行运动与力安全检查。
 
-第一次阅读请打开 [中文代码阅读指南](docs/CODE_READING_GUIDE.md)，再用 [完整源码索引](docs/SOURCE_INDEX.md) 定位文件职责与关键符号。每个自有源码、测试和脚本文件的开头也有“阅读导航”。
+## 从哪里开始
 
-| 阅读顺序 | 内容 | 入口 |
-| --- | --- | --- |
-| 1 | 界面启动和页面路由 | [main.tsx](frontend/src/main.tsx)、[App.tsx](frontend/src/App.tsx) |
-| 2 | 前端类型、数据连接和操作 | [types.ts](frontend/src/types.ts)、[telemetry.ts](frontend/src/stores/telemetry.ts)、[API](frontend/src/api/index.ts) |
-| 3 | 后端入口、服务装配与配置 | [app.py](backend/app.py)、[app_factory.py](backend/app_factory.py)、[config.py](backend/core/config.py) |
-| 4 | 业务控制与数据录制 | [command_service.py](backend/services/command_service.py)、[dataset_recorder.py](backend/services/dataset_recorder.py) |
-| 5 | Python 与 HAL 的 DDS 通信 | [dds_client.py](backend/hal_client/dds_client.py)、[DDS 说明](docs/dds-bridge.md) |
-| 6 | 原生遥操作与力安全 | [HalServer.cpp](hal/src/HalServer.cpp)、[NativeTeleopController.cpp](hal/src/NativeTeleopController.cpp)、[ForceSafetyLatch.cpp](hal/src/ForceSafetyLatch.cpp) |
-| 7 | 回归测试 | [后端测试](backend/tests)、[前端测试示例](frontend/src/App.test.tsx)、[力核心测试](hal/tests/ForceCoreTests.cpp) |
-| 8 | 构建和运行脚本 | [Start-App.cmd](Start-App.cmd)、[start-stack.ps1](scripts/start-stack.ps1)、[HAL 说明](hal/README.md) |
+| 我想做什么 | 入口 |
+| --- | --- |
+| 理解一次操作怎样从页面到达硬件 | [代码阅读指南](docs/CODE_READING_GUIDE.md) |
+| 按文件或符号定位实现与测试 | [源码索引](docs/SOURCE_INDEX.md) |
+| 开发前端、运行测试或预览页面 | [前端开发与预览](frontend/README.md) |
+| 查标定、录制、回放或策略部署 | [项目文档目录](docs/README.md) |
+| 部署到工控机 | [HAL 构建说明](hal/README.md) · [DDS 通信与配套构建](docs/dds-bridge.md) · [数据契约与部署](docs/data-contract-and-deployment.md) |
+| 追溯旧方案、验证记录和分支历史 | [历史归档](docs/archive/) · [2026-09-18 源码上传记录](docs/archive/xie-upload-2026-09-18.md) |
 
-阅读不需要启动硬件。启动、停止、模型部署和设备探测脚本的作用见阅读指南；脚本中的本机 SDK、模型及 Conda 路径需要与实际安装对应。
+## Windows 启动入口
 
-前后端默认监听 `0.0.0.0`。使用 `Start-App.cmd` 启动后，局域网电脑通过 `http://<服务电脑的局域网 IPv4>:5174` 访问；前端 API 和 WebSocket 自动连接同一主机的 `18082` 端口。Windows 防火墙需要允许局域网访问这两个端口。修改启动参数 `BackendPort` 时，`start-stack.ps1` 会同步前端连接端口；单独构建可设置 `VITE_BACKEND_PORT`，显式的 `VITE_API_BASE` / `VITE_WS_URL` 仍可覆盖默认地址。
+- **本地界面联调**使用 [start-ui.ps1](scripts/start-ui.ps1)。它会复用端口上已就绪的服务；需要新启后端时会选择测试 HAL。使用前准备好项目 Python 虚拟环境和前端依赖。
+- **工控机完整启动**使用 [Start-App.cmd](Start-App.cmd)，服务编排见 [start-stack.ps1](scripts/start-stack.ps1)，停止入口为 [Stop-App.cmd](Stop-App.cmd)。工控机需具备设备 SDK、原生 DDS 绑定、同源构建的 HalServer.exe 和 JodellGripperWorker.exe，以及与现场接线相符的配置。
+- **局域网访问**使用服务电脑的 IPv4 和默认前端端口 5174，API 与 WebSocket 默认连接同一主机的 18082 端口。启动栈会把自定义 BackendPort 传给前端构建。独立构建可设置 VITE_BACKEND_PORT，也可通过 VITE_API_BASE 和 VITE_WS_URL 指定完整地址。允许局域网访问时，Windows 防火墙需放行相应端口。
 
-本次同步与检查结果见 [本地更新记录](docs/LOCAL_UPDATE_2026-09-09.md)。
+## 仓库布局
 
-`xie` 分支的源码范围、验证、部署限制与回退说明见 [2026-09-18 上传记录](docs/xie-upload-2026-09-18.md)。
+| 目录 | 职责与源码入口 |
+| --- | --- |
+| [frontend/](frontend/) | React、TypeScript 和 Zustand。页面从 [App.tsx](frontend/src/App.tsx) 进入，[API](frontend/src/api/index.ts) 和[遥测状态](frontend/src/stores/telemetry.ts) 连接后端。 |
+| [backend/](backend/) | Python 3.12+ 与 FastAPI。[app.py](backend/app.py) 定义路由，[app_factory.py](backend/app_factory.py) 装配服务，[dataset_recorder.py](backend/services/dataset_recorder.py) 管理录制。 |
+| [hal/](hal/) | C++20 设备执行层，包括[原生遥操作](hal/src/NativeTeleopController.cpp)和[力安全锁存](hal/src/ForceSafetyLatch.cpp)。 |
+| [scripts/](scripts/) · [deployment/](deployment/) | 工作站启停、构建辅助与诊断脚本，以及保留的夹爪反馈部署入口。 |
+| [docs/](docs/README.md) | 操作说明、接口与数据契约、源码导航及历史记录。 |
+
+数据集与策略接口按操作者左、右侧排列，HAL 与原始遥测使用硬件侧顺序。对接外部模型时，先核对[数值通道契约](docs/data-contract-and-deployment.md)。提交代码和交付实机产物分别遵循[项目协作约定](AGENTS.md)与[上传、验证及部署要求](docs/github-upload-contract.md)。

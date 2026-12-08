@@ -1,10 +1,10 @@
 # 完整源码索引
 
-对应同步提交 `6d898c9`。共 195 个自有源码、测试和脚本文件，均已添加中文文件头导航。阶段定义与调用链见 [阅读指南](CODE_READING_GUIDE.md)。
+本索引收录 274 个源码、测试和脚本文件。阶段定义与调用链见[代码阅读指南](CODE_READING_GUIDE.md)，各层职责与学习路线见[平台架构与全栈知识学习框架](平台架构与全栈知识学习框架.md)。
 
 “定位符号”供编辑器符号面板或全文搜索使用，不是函数执行顺序；没有声明符号的入口脚本直接从顶部读参数和流程。
 
-## 01 入口与界面（32 个文件）
+## 01 入口与界面（45 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -12,16 +12,12 @@
 | [frontend/src/components/ActionCompareModal.tsx](../frontend/src/components/ActionCompareModal.tsx) | 在确认操作前对比参数或状态的前后变化，显示各项差异与风险提示。 | `ActionCompareItem`、`ActionCompareModalProps`、`toneIcon`、`toneType`、`CompareColumn` |
 | [frontend/src/components/AppLayout.tsx](../frontend/src/components/AppLayout.tsx) | 组织导航、页面内容和全局状态区域，提供所有页面共用的布局。 | `TopStatus`、`AppLayout` |
 | [frontend/src/components/CameraPreview.tsx](../frontend/src/components/CameraPreview.tsx) | 显示 MJPEG 相机流，处理加载、错误占位和手动刷新。 | `CameraPreviewProps`、`CameraPreview` |
-| [frontend/src/components/Charts.tsx](../frontend/src/components/Charts.tsx) | 使用 ECharts 绘制历史遥测数据；输入来自状态仓库的采样历史。 | `HistoryProps`、`JointChart`、`AxisGroupChart`、`ForceChart`、`QueueChart` |
+| [frontend/src/components/Charts.tsx](../frontend/src/components/Charts.tsx) | 使用 Canvas 绘制历史遥测数据；输入来自状态仓库的采样历史。 | `HistoryProps`、`JointChart`、`AxisGroupChart`、`ForceChart`、`QueueChart` |
 | [frontend/src/components/GlobalEmergencyStopButton.tsx](../frontend/src/components/GlobalEmergencyStopButton.tsx) | 提供全局急停交互并调用状态仓库中的急停操作。 | `GlobalEmergencyStopButton` |
 | [frontend/src/components/LogPanel.tsx](../frontend/src/components/LogPanel.tsx) | 按通道、级别和搜索词筛选日志，并使用虚拟列表控制渲染开销。 | `formatLogTime`、`matchesSearch`、`LogPanel` |
 | [frontend/src/components/MetricPill.tsx](../frontend/src/components/MetricPill.tsx) | 以紧凑标签展示单项指标及其颜色状态。 | `MetricPillProps`、`MetricPill` |
 | [frontend/src/components/SafetyOverlay.tsx](../frontend/src/components/SafetyOverlay.tsx) | 显示安全锁定覆盖层，并提供安全确认相关交互。 | `SafetyOverlay` |
 | [frontend/src/components/StatusBar.tsx](../frontend/src/components/StatusBar.tsx) | 显示连接、进程及遥测相关的全局状态摘要。 | `StatusBar` |
-| [frontend/src/components/dashboard/ArmOverviewPanel.tsx](../frontend/src/components/dashboard/ArmOverviewPanel.tsx) | 汇总单侧机械臂的相机、力、夹爪和诊断状态。 | `diagnosticState`、`cameraByKey`、`forceMagnitude`、`formatGripperPosition`、`ArmOverviewPanel` |
-| [frontend/src/components/dashboard/ModuleStatusGrid.tsx](../frontend/src/components/dashboard/ModuleStatusGrid.tsx) | 将各模块运行状态组织为概览网格。 | `ModuleStatus`、`ModuleStatusGrid` |
-| [frontend/src/components/dashboard/PlatformOverview.tsx](../frontend/src/components/dashboard/PlatformOverview.tsx) | 汇总平台进程、相机及相关模块状态。 | `processState`、`cameraByKey`、`PlatformOverview` |
-| [frontend/src/components/dashboard/ReadinessSummary.tsx](../frontend/src/components/dashboard/ReadinessSummary.tsx) | 把诊断结果汇总为准备程度与状态提示。 | `scoreStatus`、`ReadinessSummary` |
 | [frontend/src/components/record/CameraPanel.tsx](../frontend/src/components/record/CameraPanel.tsx) | 组织录制页面的全局与双腕相机区域，复用相机预览组件。 | `CameraSlotProps`、`CameraSlot`、`CameraPanel` |
 | [frontend/src/components/record/EpisodeControlPanel.tsx](../frontend/src/components/record/EpisodeControlPanel.tsx) | 提供录制会话、episode 保存/丢弃及复位流程的主要操作入口。 | `EpisodeControlPanelProps`、`EpisodeControlPanel` |
 | [frontend/src/components/record/EpisodeHistoryCard.tsx](../frontend/src/components/record/EpisodeHistoryCard.tsx) | 合并后端历史与本次会话记录，去重后按时间展示近期 episode。 | `RecentEpisode`、`episodeIndex`、`backendStatus`、`EpisodeHistoryCard` |
@@ -31,6 +27,10 @@
 | [frontend/src/components/record/QualityReportModal.tsx](../frontend/src/components/record/QualityReportModal.tsx) | 展示录制 episode 的质量结果与相关统计。 | `QualityReportModalProps`、`QualityReportModal` |
 | [frontend/src/components/record/RecordTelemetryPanel.tsx](../frontend/src/components/record/RecordTelemetryPanel.tsx) | 显示录制期间各轴位姿和双侧力的数值与比例条。 | `formatAxisValue`、`axisRatio`、`forceRatio`、`forceTone`、`poseStyle` |
 | [frontend/src/components/record/SafetyMonitorCard.tsx](../frontend/src/components/record/SafetyMonitorCard.tsx) | 展示双侧力与危险度，辅助观察录制时的安全状态。 | `DangerBarProps`、`DangerBar`、`ForceValueSummaryProps`、`ForceValueSummary`、`forceDanger` |
+| [frontend/src/components/ControlLeaseStatus.tsx](../frontend/src/components/ControlLeaseStatus.tsx) | 展示控制租约状态及恢复入口；租约未确认时明确提示而非显示正常值。 | `ControlLeaseStatus`、`lease`、`safetyLatched` |
+| [frontend/src/components/ModuleErrorBoundary.tsx](../frontend/src/components/ModuleErrorBoundary.tsx) | 模块级 React 异常边界，隔离单个模块的渲染失败。 | `ModuleErrorBoundary` |
+| [frontend/src/components/RouteErrorBoundary.tsx](../frontend/src/components/RouteErrorBoundary.tsx) | 路由级异常隔离与恢复界面。 | `RouteErrorBoundary`、`ControlStateNote` |
+| [frontend/src/components/ui.tsx](../frontend/src/components/ui.tsx) | 壳层与高频页使用的轻量控件，避免首屏依赖 antd。 | `UiButton`、`UiTag`、`UiSpace`、`UiText` |
 | [frontend/src/index.css](../frontend/src/index.css) | 应用全局样式与响应式布局；按页面和组件选择器定位，后部规则可能覆盖前部同名规则。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/main.tsx](../frontend/src/main.tsx) | 挂载 React 应用并安装页面退出时的运行资源释放监听。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/views/AutoView.tsx](../frontend/src/views/AutoView.tsx) | 展示自动执行状态，连接模型选择和自动运行控制。 | `AutoView` |
@@ -40,8 +40,21 @@
 | [frontend/src/views/ModelView.tsx](../frontend/src/views/ModelView.tsx) | 展示、导入和启停策略模型，调用后端模型接口。 | `ModelView` |
 | [frontend/src/views/RecordPage.tsx](../frontend/src/views/RecordPage.tsx) | 装配录制页面：相机、控制、遥测、预检查、质量报告和历史记录。 | `RecordPage` |
 | [frontend/src/views/SettingsView.tsx](../frontend/src/views/SettingsView.tsx) | 按硬件模块组织配置与手动操作；包含原点、主手、力标定、相机和 PICO 设置。 | `CameraKey`、`GripperPortHint`、`InlineStatusTone`、`PendingComparison`、`tabForHardwareHash` |
+| [frontend/src/views/settings/CameraCard.tsx](../frontend/src/views/settings/CameraCard.tsx) | 相机设置卡；从 SettingsView 按域拆出，编辑格式、曝光等参数。 | `CameraCard`、`CameraKey`、`InlineStatusTone` |
+| [frontend/src/views/settings/ForceSensorCard.tsx](../frontend/src/views/settings/ForceSensorCard.tsx) | 力源、标定、去皮和相关设置。 | `ForceSensorCard`、`RobotSide`、`forceAxisCalibrationAxes` |
+| [frontend/src/views/settings/GripperCards.tsx](../frontend/src/views/settings/GripperCards.tsx) | 双侧夹爪配置与控制入口。 | `GripperCard`、`ManualGripperControl`、`RobotSide` |
+| [frontend/src/views/settings/HalCard.tsx](../frontend/src/views/settings/HalCard.tsx) | HAL 状态、连接及部署信息设置。 | `HalCard`、`halOk`、`wsOk` |
+| [frontend/src/views/settings/ManualControlPanel.tsx](../frontend/src/views/settings/ManualControlPanel.tsx) | 手动运动控件与请求协调。 | `ManualControlPanel`、`ManualArmControl`、`ManualMemoryRow` |
+| [frontend/src/views/settings/MotionCards.tsx](../frontend/src/views/settings/MotionCards.tsx) | 运动卡、原点、轴配置与限位界面。 | `MotionCard`、`MotionOriginCaptureDrift`、`MotionPreviousRestoreStatus` |
+| [frontend/src/views/settings/ParameterSnapshotMenu.tsx](../frontend/src/views/settings/ParameterSnapshotMenu.tsx) | 参数快照创建、应用与删除菜单。 | `ParameterSnapshotMenu`、`SnapshotMenuData` |
+| [frontend/src/views/settings/PicoVisionCard.tsx](../frontend/src/views/settings/PicoVisionCard.tsx) | PICO 网络、ADB 和视觉连接设置。 | `PicoVisionCard`、`rotationOptions`、`cameraSourceOptions` |
+| [frontend/src/views/settings/SafetyCard.tsx](../frontend/src/views/settings/SafetyCard.tsx) | 安全阈值及相关参数编辑。 | `SafetyCard`、`dangerIndex`、`safetyLatched` |
+| [frontend/src/views/settings/StorageCard.tsx](../frontend/src/views/settings/StorageCard.tsx) | 数据存储及录制参数编辑。 | `StorageCard`、`recordFps`、`updateStorage` |
+| [frontend/src/views/settings/TeleopHandCard.tsx](../frontend/src/views/settings/TeleopHandCard.tsx) | 遥操作手连接与映射参数界面。 | `TeleopHandCard`、`RobotSide`、`commandErrorMessage` |
+| [frontend/src/views/settings/motionHelpers.ts](../frontend/src/views/settings/motionHelpers.ts) | 运动设置界面的换算、比较和辅助规则。 | `TRANSLATION_SOFT_LIMIT_DISABLED_MIN`、`TRANSLATION_SOFT_LIMIT_DISABLED_MAX`、`commandErrorMessage` |
+| [frontend/src/views/settings/shared.tsx](../frontend/src/views/settings/shared.tsx) | 设置模块共享类型、格式化和状态展示组件。 | `GripperPortHint`、`InlineStatusTone`、`ActionCompareItem` |
 
-## 02 前端契约与状态（11 个文件）
+## 02 前端契约与状态（20 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -56,8 +69,17 @@
 | [frontend/src/stores/telemetry.ts](../frontend/src/stores/telemetry.ts) | Zustand 全局状态中枢；处理配置保存队列、WebSocket、遥测节流、手动控制与录制状态。 | `useTelemetryStore`、`queueConfigSave` |
 | [frontend/src/teleopStatus.ts](../frontend/src/teleopStatus.ts) | 综合诊断与逻辑连接状态，生成单手或双手遥操作的显示状态。 | `omegaDiagnosticState`、`handForSide`、`logicalDisconnected`、`teleopHandState`、`teleopHandValue` |
 | [frontend/src/types.ts](../frontend/src/types.ts) | 集中声明配置、遥测、录制、诊断与页面状态类型；与后端 schemas 对照阅读。 | `ConnectionState`、`TelemetryLinkState`、`TelemetryLinkStatus`、`LogLevel`、`LogChannel` |
+| [frontend/src/gripperDisplay.ts](../frontend/src/gripperDisplay.ts) | 拆分夹爪「请求启停 / 命令进度 / 反馈健康」三套展示语义，禁止把反馈正常写成已使能。 | `gripperRequestedEnabled`、`gripperFeedbackHealth`、`gripperCommandProgressLabel` |
+| [frontend/src/hooks/useGripperDisplay.ts](../frontend/src/hooks/useGripperDisplay.ts) | 从共享状态组合夹爪显示数据的 Hook。 | `useGripperDisplay`、`requestedEnabled`、`command` |
+| [frontend/src/hooks/useMotionEnable.ts](../frontend/src/hooks/useMotionEnable.ts) | 运动使能操作的 Hook 与状态反馈。 | `useMotionEnable`、`command`、`deviceState` |
+| [frontend/src/stores/controlLease.ts](../frontend/src/stores/controlLease.ts) | 控制会话、挑战应答、到期与撤销状态；执行侧租约由后端独立维护。 | `ControlLeaseState`、`controlLeaseBlockReason`、`createControlLeaseSession` |
+| [frontend/src/stores/frameSelectors.ts](../frontend/src/stores/frameSelectors.ts) | 从遥测状态选择局部字段并控制订阅范围。 | `numberArrayEqual`、`boolArrayEqual`、`shallowEqualRecord` |
+| [frontend/src/stores/motionCommands.ts](../frontend/src/stores/motionCommands.ts) | 使能/断使能请求、遥测确认与命令状态协调。 | `MotionCommandPhase`、`MotionCommandState`、`MotionCommands` |
+| [frontend/src/stores/telemetryIngress.ts](../frontend/src/stores/telemetryIngress.ts) | 网络遥测与日志进入状态前的结构校验。 | `isWireRecord`、`parseTelemetryFrame`、`wireFrameIsLatched` |
+| [frontend/src/utils/controlFaults.ts](../frontend/src/utils/controlFaults.ts) | 全局脚本异常/未处理 Promise 拒绝与控制撤销。 | `installControlFaultHandlers`、`onError`、`onRejection` |
+| [frontend/src/utils/controlSafety.ts](../frontend/src/utils/controlSafety.ts) | 前端控制可用性与安全动作判定。 | `ControlSafetyState`、`initialControlSafety`、`controlSafetyBlockReason` |
 
-## 03 后端契约与配置（16 个文件）
+## 03 后端契约与配置（17 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -77,8 +99,9 @@
 | [backend/core/operator_view.py](../backend/core/operator_view.py) | 显式转换操作者侧与硬件侧；夹爪主手来源也经此映射，避免直接按名称配对。 | `hardware_side_for_operator_side`、`operator_side_for_hardware_side`、`operator_gripper_source_for_side`、`gripper_source_for_hardware_side` |
 | [backend/core/schemas.py](../backend/core/schemas.py) | 定义 API 请求、响应、配置及遥测的 Pydantic 模型，是前后端字段契约的后端入口。 | `ApiEnvelope`、`ErrorEnvelope`、`LogEntry`、`ProcessStatus`、`CameraTelemetry` |
 | [backend/core/units.py](../backend/core/units.py) | 在运动脉冲、界面单位和 LeRobot 状态单位之间换算；旋转角度与毫度须区分。 | `pulse_to_lerobot`、`pulse_to_ui`、`ui_to_lerobot_state`、`lerobot_to_ui_state`、`motion_pulse_per_unit` |
+| [backend/core/motion_safety.py](../backend/core/motion_safety.py) | 共享运动安全代际、锁存及任务资源互斥。 | `motion_operation`、`MotionSafetyToken`、`MotionSafetyGate` |
 
-## 04 后端业务与采集（20 个文件）
+## 04 后端业务与采集（21 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -102,8 +125,9 @@
 | [backend/services/teleop_mapping.py](../backend/services/teleop_mapping.py) | 管理 HAL-native 遥操作启停、来源共享、回原点安全门控和状态镜像；实时映射在 HAL。 | `TeleopMappingService` |
 | [backend/workers/__init__.py](../backend/workers/__init__.py) | 采集子进程包标识；相机 worker 与主进程通过帧数据和状态消息通信。 | 从文件顶部的参数、配置或入口流程开始 |
 | [backend/workers/camera_capture_worker.py](../backend/workers/camera_capture_worker.py) | 在独立进程内打开并读取相机，通过队列或标准输入输出协议回传图像与状态。 | `run_camera_capture_worker`、`run_camera_capture_worker_stdio` |
+| [backend/services/control_watchdog.py](../backend/services/control_watchdog.py) | 浏览器挑战应答、HAL 执行租约及失联急停。 | `BrowserLease`、`ControlLeaseUnavailable`、`ControlWatchdog` |
 
-## 05 DDS 传输（8 个文件）
+## 05 DDS 传输（9 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -115,11 +139,16 @@
 | [backend/hal_client/protocol.py](../backend/hal_client/protocol.py) | 集中维护 HAL 命令路径、载荷转换、超时与重试策略；回原点命令采用独立策略。 | `HalCommandSpec`、`command_spec`、`command_request_policy`、`hal_command_payload` |
 | [backend/native/appstation_fastdds_transport.cpp](../backend/native/appstation_fastdds_transport.cpp) | 向 Python 暴露 Fast-DDS 的 C ABI；维护主题缓存、命令发布与应答同步。 | `JsonEnvelopeSample`、`HalCommandRequestSample`、`HalCommandReplySample`、`AppStationTopicDataType`、`AppStationFastDdsTransport` |
 | [hal/dds/appstation_hal.idl](../hal/dds/appstation_hal.idl) | 定义控制面 DDS 信封与命令请求/应答的线缆数据契约。 | 从文件顶部的参数、配置或入口流程开始 |
+| [backend/hal_client/bounded_lane.py](../backend/hal_client/bounded_lane.py) | 有界无排队原生阻塞调用通道；容量满时拒绝而非排队，超时与取消语义独立。 | `BlockingCallTimeout`、`BoundedLane` |
 
-## 06 HAL 硬件与安全（43 个文件）
+## 06 HAL 硬件与安全（49 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
+| [hal/include/CommandDeadline.h](../hal/include/CommandDeadline.h) | 执行命令有效期和迟到请求拒绝。 | `ensureCommandNotExpired` |
+| [hal/include/ControlLeaseGuardian.h](../hal/include/ControlLeaseGuardian.h) | 执行租约失效检查与守护执行。 | `ControlLeaseGuardian`、`start`、`stop` |
+| [hal/include/ControlLeaseState.h](../hal/include/ControlLeaseState.h) | 执行租约会话、序号和新鲜度状态。 | `ControlLeaseState`、`nowMs`、`require` |
+| [hal/include/EmergencyStopState.h](../hal/include/EmergencyStopState.h) | 急停代际、确认与恢复状态。 | `EmergencyStopState`、`epoch`、`active` |
 | [hal/include/ForceComplianceController.h](../hal/include/ForceComplianceController.h) | 声明ForceComplianceController 的接口与状态结构；根据力反馈计算柔顺位移，限制单步与累计修正，并接受实际执行量反馈。 | `ForceComplianceSideConfig`、`ForceComplianceConfig`、`ForceComplianceResult`、`ForceComplianceController` |
 | [hal/include/ForceControlRuntime.h](../hal/include/ForceControlRuntime.h) | 声明ForceControlRuntime 的接口与状态结构；连接 HKVL 采样、安全锁存和柔顺控制，管理监控线程与急停/确认回调。 | `ForceRuntimeConfig`、`ForceControlRuntime` |
 | [hal/include/ForceSafetyLatch.h](../hal/include/ForceSafetyLatch.h) | 声明ForceSafetyLatch 的接口与状态结构；根据超限次数、严重超限和数据超时锁存故障；恢复需双侧健康并满足稳定窗口。 | `ForceSafetyConfig`、`ForceSafetyTrip`、`ForceSafetyLatch` |
@@ -130,6 +159,7 @@
 | [hal/include/HalTypes.h](../hal/include/HalTypes.h) | 定义 HAL 共用侧别、轴、状态、限位和运动结果结构。 | `Side`、`SemanticAxis`、`AxisLimit`、`MotionProfile`、`AxisState` |
 | [hal/include/HkvlForceDriver.h](../hal/include/HkvlForceDriver.h) | 声明HkvlForceDriver 的接口与状态结构；管理双侧 HKVL 串口读取、协议解析、去皮、滤波与采样回调。 | `HkvlSerialConfig`、`HkvlDriverSample`、`HkvlSideSnapshot`、`HkvlDriverSnapshot`、`HkvlForceDriver` |
 | [hal/include/HkvlForceProtocol.h](../hal/include/HkvlForceProtocol.h) | 声明HkvlForceProtocol 的接口与状态结构；解析 HKVL 字节帧与 CRC，维护帧同步和错误统计。 | `HkvlForceFrame`、`HkvlForceParserStats`、`HkvlForceParser` |
+| [hal/include/HttpConnectionWorkers.h](../hal/include/HttpConnectionWorkers.h) | HTTP 连接任务数量与并发资源管理。 | `HttpConnectionWorkers`、`Slot`、`tryStart` |
 | [hal/include/JodellGripperDriver.h](../hal/include/JodellGripperDriver.h) | 声明JodellGripperDriver 的接口与状态结构；封装 Jodell 夹爪配置、开口换算与隔离 worker 通信。 | `JodellGripperConfig`、`JodellGripperDriver`、`ProcessWorkerHandle` |
 | [hal/include/JodellModbus.h](../hal/include/JodellModbus.h) | 钧舵 EPG 夹爪 Modbus RTU 帧编解码、结构化反馈样本及 worker 应答样本字段编解码；不含串口 I/O。 | `readStatusRequest`、`moveRequest`、`parseStatusResponse`、`GripperFeedbackSample`、`formatSampleFields`、`parseSampleFields` |
 | [hal/include/JodellModbusClient.h](../hal/include/JodellModbusClient.h) | worker 独占串口时的钧舵 Modbus 读写逻辑：一次读取状态/位置/电流；运动拆成 checkStatus/activate/awaitActive/writeMove，仅在未使能时使能、故障时拒绝运动。 | `ModbusTransport`、`JodellModbusClient::readSample`、`checkStatus`、`activate`、`awaitActive`、`writeMove` |
@@ -143,6 +173,7 @@
 | [hal/include/TeleopHardwareTargetExecutor.h](../hal/include/TeleopHardwareTargetExecutor.h) | 声明TeleopHardwareTargetExecutor 的接口与状态结构；接收硬件目标，叠加柔顺修正后交给运动驱动，并回写实际修正量。 | `TeleopHardwareTargetExecutor` |
 | [hal/include/TeleopLeaderPublisher.h](../hal/include/TeleopLeaderPublisher.h) | 声明TeleopLeaderPublisher 的接口与状态结构；把主手采样状态发布到 DDS LeaderState 主题。 | `TeleopLeaderPublisher`、`Impl` |
 | [hal/include/TeleopMappingNode.h](../hal/include/TeleopMappingNode.h) | 声明TeleopMappingNode 的接口与状态结构；订阅主手状态，调用原生映射算法，再发布 HardwareTarget。 | `TeleopMappingNode`、`Impl` |
+| [hal/include/WorkerExceptionBoundary.h](../hal/include/WorkerExceptionBoundary.h) | 工作循环异常捕获与错误报告边界。 | `launchWorker`、`runWorkerBoundary` |
 | [hal/src/ForceComplianceController.cpp](../hal/src/ForceComplianceController.cpp) | 根据力反馈计算柔顺位移，限制单步与累计修正，并接受实际执行量反馈。 | `ForceComplianceController::configure`、`ForceComplianceController::correction`、`ForceComplianceController::commit`、`ForceComplianceController::reset`、`ForceComplianceController::resetSide` |
 | [hal/src/ForceControlRuntime.cpp](../hal/src/ForceControlRuntime.cpp) | 连接 HKVL 采样、安全锁存和柔顺控制，管理监控线程与急停/确认回调。 | `ForceControlRuntime::configure`、`ForceControlRuntime::config`、`ForceControlRuntime::start`、`ForceControlRuntime::stop`、`ForceControlRuntime::running` |
 | [hal/src/ForceSafetyLatch.cpp](../hal/src/ForceSafetyLatch.cpp) | 根据超限次数、严重超限和数据超时锁存故障；恢复需双侧在线且样本新鲜，阈值可热更新。 | `ForceSafetyLatch::configure`、`ForceSafetyLatch::onSample`、`ForceSafetyLatch::checkWatchdog`、`ForceSafetyLatch::latchExternal`、`ForceSafetyLatch::markDisconnected`、`ForceSafetyLatch::updateThresholds` |
@@ -164,7 +195,7 @@
 | [hal/src/TeleopLeaderPublisher.cpp](../hal/src/TeleopLeaderPublisher.cpp) | 把主手采样状态发布到 DDS LeaderState 主题。 | `JsonEnvelopeSample`、`JsonEnvelopeTopicDataType`、`TeleopLeaderPublisher`、`TeleopLeaderPublisher::enabled`、`TeleopLeaderPublisher::publishJson` |
 | [hal/src/TeleopMappingNode.cpp](../hal/src/TeleopMappingNode.cpp) | 订阅主手状态，调用原生映射算法，再发布 HardwareTarget。 | `JsonEnvelopeSample`、`TeleopHardwareTargetSample`、`TeleopTopicDataType`、`TeleopMappingNode`、`LeaderListener` |
 
-## 07 测试与验证（48 个文件）
+## 07 测试与验证（81 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -173,7 +204,10 @@
 | [backend/tests/test_camera_calibration_script.py](../backend/tests/test_camera_calibration_script.py) | 回归验证：标定脚本用合成棋盘图像还原已知内参、固定原点角、记录参考位姿并识别相机移动。 | `render_view`、`test_calibration_recovers_known_intrinsics`、`test_origin_corner_follows_dark_outer_square`、`test_reference_pose_and_drift_check` |
 | [backend/tests/test_camera_format.py](../backend/tests/test_camera_format.py) | 回归验证：相机驱动与 worker 设置 YUYV 格式及采集尺寸的顺序。 | `test_camera_driver_requests_yuyv_fourcc_before_capture_dimensions`、`test_camera_worker_requests_yuyv_fourcc_before_capture_dimensions` |
 | [backend/tests/test_command_diagnostic_logging.py](../backend/tests/test_command_diagnostic_logging.py) | 回归验证：手动命令、工作原点操作与诊断日志，以及原点切换时的遥操作停止。 | `FakeSettings`、`FakeTelemetry`、`FakeHal`、`RecordingHal`、`DisabledMotionHal` |
+| [backend/tests/test_control_stop_races.py](../backend/tests/test_control_stop_races.py) | 回归验证：急停、恢复和异步返回之间的竞争条件。 | `test_policy_stop_invalidates_action_already_removed_from_queue`、`test_policy_rejects_actions_queued_during_emergency_before_later_restart` |
+| [backend/tests/test_control_watchdog.py](../backend/tests/test_control_watchdog.py) | 回归验证：浏览器心跳、HAL 租约与明确恢复。 | `test_ack_readiness_requires_confirmed_current_session_and_rejects_trip_before_hal_expiry`、`test_late_successful_renewal_cannot_reactivate_disconnected_session` |
 | [backend/tests/test_dataset_recorder.py](../backend/tests/test_dataset_recorder.py) | 回归验证：按时间戳组帧、脉冲缓存、原点快照、episode 写入及录制回滚。 | `hal_motion_fixture`、`omega_state_fixture`、`source_sample_fixture`、`force_source_fixture`、`camera_source_fixture` |
+| [backend/tests/test_dds_blocking_isolation.py](../backend/tests/test_dds_blocking_isolation.py) | 回归验证：阻塞 DLL 隔离、有界容量与停止续租。 | `test_blocked_command_capacity_does_not_queue_or_block_emergency_and_lease`、`test_emergency_transport_failure_stops_lease_renewal` |
 | [backend/tests/test_diagnostic_logging.py](../backend/tests/test_diagnostic_logging.py) | 回归验证：结构化事件、限频、会话日志保存、清理和配置变更记录。 | `test_event_log_formats_stable_key_value_message`、`test_event_log_uses_generated_operation_id`、`test_rate_limited_event_keeps_first_and_suppresses_repeat`、`test_log_service_persists_each_entry_to_session_file`、`test_log_service_prunes_old_session_files` |
 | [backend/tests/test_force_axis_calibration.py](../backend/tests/test_force_axis_calibration.py) | 回归验证：力轴方向迁移后要求重新确认柔顺映射。 | `test_axis_sign_migration_requires_a_new_compliance_confirmation` |
 | [backend/tests/test_force_config.py](../backend/tests/test_force_config.py) | 回归验证：HKVL 端口绑定、方向校准、阈值和柔顺参数校验。 | `hkvl_config`、`test_hkvl_force_config_payload_matches_hal_flat_contract`、`test_hkvl_force_config_payload_uses_pnp_bound_runtime_ports`、`test_hkvl_force_config_payload_rejects_duplicate_pnp_bound_ports`、`test_invalid_hkvl_force_configuration_is_rejected` |
@@ -191,42 +225,73 @@
 | [backend/tests/test_hal_transport_selection.py](../backend/tests/test_hal_transport_selection.py) | 回归验证：real 模式选择 DDS、test 模式保留替身并拒绝旧 HTTP 配置。 | `FakeDdsHalClient`、`test_make_hal_client_defaults_to_dds_real_hal`、`test_make_hal_client_keeps_test_hal_even_when_dds_transport_is_set`、`test_make_hal_client_uses_dds_transport_for_real_hal`、`test_make_hal_client_rejects_http_transport_for_real_hal` |
 | [backend/tests/test_hardware_defaults.py](../backend/tests/test_hardware_defaults.py) | 回归验证：硬件默认值、标定、轴映射、相机与运动参数的版本约定。 | `test_hal_defaults_use_backend_hal_boundary`、`test_motion_translation_profile_uses_um_units`、`test_omega7_teleop_defaults_match_icf_strategy`、`test_motion_kinematics_defaults_match_icf_mapping`、`test_work_origin_defaults_match_icf_reference_position` |
 | [backend/tests/test_import_icf_teleop_config.py](../backend/tests/test_import_icf_teleop_config.py) | 回归验证：ICF 配置导入的操作者映射、Yaw 权限及限位迁移。 | `test_import_icf_gripper_sources_are_normalized_to_operator_view`、`test_import_icf_config_restores_card0_yaw_permission`、`test_import_icf_config_decouples_legacy_rotation_window_from_mechanical_limits` |
+| [backend/tests/test_module_isolation.py](../backend/tests/test_module_isolation.py) | 回归验证：单模块失败不饿死遥测/日志或资源清理。 | `test_gripper_status_failure_does_not_starve_other_telemetry_or_logs`、`test_health_read_failure_keeps_socket_observable_without_stale_health` |
 | [backend/tests/test_normalize_origin.py](../backend/tests/test_normalize_origin.py) | 回归验证：数据集原点换算及预演/实际改写行为。 | `load_normalize_origin_module`、`test_normalize_frame_to_origin_updates_motion_state_and_action_only`、`test_normalize_origin_dataset_dry_run_and_apply_rewrite_parquet` |
 | [backend/tests/test_operator_view.py](../backend/tests/test_operator_view.py) | 回归验证：操作者左右侧、硬件通道与夹爪主手来源之间的交叉映射。 | `test_operator_view_maps_left_to_existing_right_hardware`、`test_operator_view_gripper_sources_follow_same_named_operator_hand`、`test_operator_view_gripper_sources_for_hardware_targets_follow_cross_mapping` |
 | [backend/tests/test_pico_adb_driver.py](../backend/tests/test_pico_adb_driver.py) | 回归验证：ADB 离线设备不能被报告为连接成功。 | `test_pico_status_reports_offline_device_as_not_ok` |
 | [backend/tests/test_pico_network.py](../backend/tests/test_pico_network.py) | 回归验证：物理网卡选择及 PICO 自动网络配置持久化。 | `test_select_pico_network_prefers_related_physical_lan_over_virtual_default_route`、`test_pico_network_endpoint_preserves_operator_ip_and_persists_detected_pc_fields` |
 | [backend/tests/test_policy_bridge.py](../backend/tests/test_policy_bridge.py) | 回归验证：LeRobot 14 维状态、动作限幅、预演和控制侧选择。 | `test_lerobot_state_from_ui_inserts_grippers_and_converts_rotation_to_mdeg`、`test_build_policy_action_plan_clamps_motion_and_gripper_steps`、`test_policy_observation_endpoint_returns_lerobot_state`、`test_policy_action_endpoint_is_dry_run_by_default`、`test_policy_action_endpoint_can_send_through_test_hal` |
 | [backend/tests/test_probe_jodell_dual_com.py](../backend/tests/test_probe_jodell_dual_com.py) | 回归验证：双串口探测脚本的参数解析、统计与运动检查开关。 | `load_probe_module`、`test_probe_script_parses_com_ports_and_latency_percentiles`、`test_probe_stats_report_success_rate_and_raw_range`、`test_probe_command_check_requires_explicit_unsafe_flag` |
+| [backend/tests/test_review_remediation.py](../backend/tests/test_review_remediation.py) | 回归验证：控制会话、并发拒绝、参数及数据保留回归。 | `test_expired_open_socket_does_not_block_new_owner_or_revoke_it_later`、`test_nonfinite_or_negative_steps_rejected_at_both_inputs` |
 | [backend/tests/test_stability_monitor.py](../backend/tests/test_stability_monitor.py) | 回归验证：HKVL 监控路径读取 HAL 力状态而不依赖 NI-DAQ。 | `test_stability_monitor_reads_hkvl_state_without_nidaq` |
 | [backend/tests/test_stack_scripts.py](../backend/tests/test_stack_scripts.py) | 回归验证：启动脚本的进程顺序、DLL 部署、DDS 和 HKVL 配置注入。 | `test_start_stack_cleans_backend_process_tree_even_without_listening_port`、`test_start_stack_stops_backend_before_restarting_hal`、`test_start_hal_passes_configured_port_to_hal_process_and_health_check`、`test_start_hal_injects_force_runtime_config_from_backend_config`、`test_start_hal_binds_hkvl_sides_to_pnp_instance_ids` |
 | [backend/tests/test_telemetry_hub.py](../backend/tests/test_telemetry_hub.py) | 回归验证：力与夹爪遥测反馈、故障状态和来源选择。 | `FakeSettings`、`FakeForce`、`FakeCameras`、`FakeHardware`、`test_real_hal_ok_is_not_reported_faulted_when_force_probe_is_unavailable` |
 | [backend/tests/test_teleop_mapping.py](../backend/tests/test_teleop_mapping.py) | 回归验证：原生遥操作启停、来源共享、原点门控、并发切换及失败回滚。 | `FakeHal`、`FakeSettings`、`GuardedSettings`、`FailingNativeStopHal`、`StatusTimeoutHal` |
 | [backend/tests/test_units.py](../backend/tests/test_units.py) | 回归验证：脉冲到微米/角度的换算，以及运行标定值的使用。 | `test_rotation_ui_uses_degrees_not_millidegrees`、`test_translation_ui_uses_micrometers`、`test_motion_pulse_per_unit_uses_runtime_kinematics_config` |
 | [frontend/src/App.test.tsx](../frontend/src/App.test.tsx) | 集成验证页面、遥测合并、硬件配置、手动控制和录制交互，使用后端替身。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/DatasetView.lazy.test.tsx](../frontend/src/DatasetView.lazy.test.tsx) | 验证数据集列表先取元数据，选择 episode 后再加载详情样本。 | `ok` |
+| [frontend/src/DatasetView.lazy.test.tsx](../frontend/src/DatasetView.lazy.test.tsx) | 验证数据集列表先取元数据，选择 episode 后再加载详情样本。 | 用例「loads episode samples from the detail endpoint after listing metadata」 |
+| [frontend/src/api.controlRecovery.test.ts](../frontend/src/api.controlRecovery.test.ts) | 验证请求超时结束等待但不撤销控制会话；两个页面的回原点请求在共享 API 边界互斥。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/api.lifecycle.test.ts](../frontend/src/api.lifecycle.test.ts) | 验证页面隐藏时只发送一次运行资源释放请求。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/src/components/AppLayout.errors.test.tsx](../frontend/src/components/AppLayout.errors.test.tsx) | 验证业务页错误隔离，以及急停状态显示自身失败时仍保留直接急停按钮。 | 用例「急停状态显示自身失败时仍保留直接急停按钮」 |
+| [frontend/src/components/AppLayout.mode.test.tsx](../frontend/src/components/AppLayout.mode.test.tsx) | 验证工作模式分段与按 URL 推导选中项。 | 用例「按 URL 推导选中项：record / auto / settings#manual」 |
+| [frontend/src/components/AppLayout.safety.test.tsx](../frontend/src/components/AppLayout.safety.test.tsx) | 验证顶部与底部全局安全状态，以及 HAL 失联时安全值不可用。 | 用例「HAL 失联时安全值不可用」 |
 | [frontend/src/components/CameraPreview.test.tsx](../frontend/src/components/CameraPreview.test.tsx) | 验证 MJPEG 流选择、重载、待定状态与错误后的手动刷新。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/src/components/ControlLeaseStatus.test.tsx](../frontend/src/components/ControlLeaseStatus.test.tsx) | 验证租约未确认时明确提示且不显示正常数值，租约确认后仍要求显式解除硬件锁定。 | 用例「真实模式租约未确认时明确提示，Safety 不显示绿色正常数值」 |
+| [frontend/src/components/record/EpisodeControlPanel.safety.test.tsx](../frontend/src/components/record/EpisodeControlPanel.safety.test.tsx) | 验证急停后保留中断片段的保存入口，不投影成空闲会话。 | 用例「急停后保留中断片段的保存入口，不投影成空闲会话」 |
 | [frontend/src/components/record/EpisodeHistoryCard.test.tsx](../frontend/src/components/record/EpisodeHistoryCard.test.tsx) | 验证后端历史倒序、实时记录去重优先级与请求失败回退。 | `episode`、`dataset` |
+| [frontend/src/components/record/PreCheckModal.reasons.test.tsx](../frontend/src/components/record/PreCheckModal.reasons.test.tsx) | 验证硬件连接未通过时列出具体原因与使能入口。 | 用例「硬件连接未通过时列出具体原因」 |
 | [frontend/src/components/record/PreCheckModal.test.tsx](../frontend/src/components/record/PreCheckModal.test.tsx) | 验证录制前主手连接、必需原点侧和相机警告的判定。 | `makeReadyForRecordPrecheck` |
 | [frontend/src/data.test.ts](../frontend/src/data.test.ts) | 验证前端运动标定、主手重力及 HKVL 默认值与项目约定一致。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/src/gripperDisplay.test.ts](../frontend/src/gripperDisplay.test.ts) | 验证夹爪展示语义拆分，请求启停来自配置而不依赖反馈。 | 用例「Modbus 当前反馈独立于上一条命令结果」 |
 | [frontend/src/hardwareStatus.test.ts](../frontend/src/hardwareStatus.test.ts) | 验证硬件状态投影、过期遥测降级与夹爪真实反馈条件。 | `liveLink`、`healthyFrame` |
 | [frontend/src/main.test.tsx](../frontend/src/main.test.tsx) | 验证 React 启动时安装页面退出的资源释放监听。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/manualMotionLimits.test.ts](../frontend/src/manualMotionLimits.test.ts) | 验证手动平移/旋转步长与脉冲约束及 HAL 上限一致。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/manualSpeed.test.ts](../frontend/src/manualSpeed.test.ts) | 验证粗、中、细速度倍率与最大速度限幅。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/src/stores/controlLease.test.ts](../frontend/src/stores/controlLease.test.ts) | 验证主线程安全挑战与执行侧租约；未确认的真实连接拒绝控制，仅显式 mock 不要求租约。 | 用例「首次连接仍需后端执行侧确认」 |
+| [frontend/src/stores/frameSelectors.live.test.tsx](../frontend/src/stores/frameSelectors.live.test.tsx) | 验证只有时钟偏差或相机名称变化时，轻量订阅仍更新预览告警和标签。 | 用例「只有时钟偏差或相机名称变化时，轻量订阅仍更新预览告警和标签」 |
+| [frontend/src/stores/frameSelectors.test.ts](../frontend/src/stores/frameSelectors.test.ts) | 验证 frame 切片相等性与数组内容比较。 | 用例「数组比较：内容相同视为相等」 |
+| [frontend/src/stores/motionCommands.test.ts](../frontend/src/stores/motionCommands.test.ts) | 验证运动使能命令与设备反馈，API 成功只进入等待反馈而不改变设备态。 | 用例「初始 idle；API 成功只进入等待反馈，不改变设备态」 |
+| [frontend/src/stores/telemetry.controlLease.test.ts](../frontend/src/stores/telemetry.controlLease.test.ts) | 验证观察页不续租、切换路由后重连保持只读，以及控制权冲突后不自动重试抢占。 | 用例「观察页不续租，切换路由后重连仍保持只读」 |
+| [frontend/src/stores/telemetry.gripper.test.ts](../frontend/src/stores/telemetry.gripper.test.ts) | 验证真实夹爪请求的异步归属与失败回滚边界。 | 用例「旧启停命令失败不能回滚后续命令保留的请求使能标志」 |
+| [frontend/src/stores/telemetry.ingress.test.ts](../frontend/src/stores/telemetry.ingress.test.ts) | 验证共享遥测入口的故障隔离与连接构造失败降级。 | 用例「连接构造失败只降级连接，不使应用启动抛错」 |
+| [frontend/src/stores/telemetry.safety.test.ts](../frontend/src/stores/telemetry.safety.test.ts) | 验证真实 HTTP 分支的急停保护及显示订阅异常不阻止急停请求。 | 用例「显示订阅异常不能阻止急停网络请求」 |
 | [frontend/src/stores/telemetry.test.ts](../frontend/src/stores/telemetry.test.ts) | 验证配置默认值迁移、相机绑定和候选 HAL 二进制诊断提示。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/test/setup.ts](../frontend/src/test/setup.ts) | 安装 DOM 测试断言和浏览器 API 替身，并统一测试环境清理。 | `ResizeObserverMock` |
+| [frontend/src/utils/controlFaults.test.ts](../frontend/src/utils/controlFaults.test.ts) | 验证脚本错误与未处理拒绝撤销控制，卸载后监听对称释放。 | 用例「只放行不携带脚本异常的两种完整 ResizeObserver 通知」 |
+| [frontend/src/views/DatasetView.lifecycle.test.tsx](../frontend/src/views/DatasetView.lifecycle.test.tsx) | 验证真实数据集页面请求结果归属，删除同名 episode 不误伤其他数据。 | 用例「删除 A 的同名 episode 不隐藏 B 的数据」 |
+| [frontend/src/views/ApiEntrySafety.test.tsx](../frontend/src/views/ApiEntrySafety.test.tsx) | 验证页面直接控制入口的安全门禁，排队期间急停后旧成功响应不能续发动作。 | 用例「排队期间急停，即使后来解除门闩也不能由旧成功响应续发动作」 |
+| [frontend/src/views/SettingsView.gripper.test.tsx](../frontend/src/views/SettingsView.gripper.test.tsx) | 验证夹爪三套展示语义与请求启停、命令进度、反馈健康的分开展示。 | 用例「请求启停、命令进度、反馈健康分开展示」 |
+| [frontend/src/views/SettingsView.motion.test.tsx](../frontend/src/views/SettingsView.motion.test.tsx) | 验证运动使能共享入口与租约未确认时的拒绝路径。 | 用例「硬件反馈未确认时两处展示提示，状态未知时不显示伪确认」 |
+| [frontend/src/views/SettingsView.regressions.test.tsx](../frontend/src/views/SettingsView.regressions.test.tsx) | 验证设置迁移回归与力源默认显示、切换后保留选择。 | 用例「遥测断开后不再显示旧的物理状态，恢复后区分未知、在线和离线」 |
+| [frontend/src/views/TaskPages.lifecycle.test.tsx](../frontend/src/views/TaskPages.lifecycle.test.tsx) | 验证任务页面异步请求与卸载生命周期，失败显示可重试错误且不产生未处理拒绝。 | 用例「初始网络失败显示可重试错误，不产生未处理拒绝」 |
+| [frontend/src/views/settings/GripperCards.safety.test.tsx](../frontend/src/views/settings/GripperCards.safety.test.tsx) | 验证夹爪保护状态仍允许断使能。 | 用例「保护状态仍允许断使能」 |
+| [hal/tests/ControlLeaseTests.cpp](../hal/tests/ControlLeaseTests.cpp) | C++ 测试：执行租约期限、序号及失效路径。 | `testInitiallyClosed`、`testExpiryBeforeLateHeartbeat`、`testPollAndNoRepeatedTrip` |
+| [hal/tests/EmergencyStopTests.cpp](../hal/tests/EmergencyStopTests.cpp) | C++ 测试：急停、确认、并发代际与恢复。 | `testStopEpoch`、`testMotionAcknowledgementEpoch`、`testRejectedMotionAcknowledgementKeepsForceLatch` |
 | [hal/tests/ForceCoreTests.cpp](../hal/tests/ForceCoreTests.cpp) | 验证 HKVL 帧解析、力安全锁存、柔顺修正及力运行时的边界行为。 | `main` |
+| [hal/tests/ThreadStabilityTests.cpp](../hal/tests/ThreadStabilityTests.cpp) | C++ 测试：线程与连接工作资源稳定性。 | `testPublisherFailureStopsControl`、`testForceStopCallbackFailureStaysContained`、`testHttpConnectionCapacityAndReuse` |
+| [hal/tests/WorkerResilienceTests.cpp](../hal/tests/WorkerResilienceTests.cpp) | C++ 测试：工作循环异常与恢复边界。 | `testMotionFailureAndRecovery`、`testMotionThreadCreationFailure`、`testMotionInvalidFrequency` |
 
-## 08 启动、部署与工具（30 个文件）
+## 08 启动、部署与工具（32 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
 | [Start-App.cmd](../Start-App.cmd) | 双击启动入口；切换到项目目录后调用 scripts/launch-app.ps1。 | 从文件顶部的参数、配置或入口流程开始 |
 | [Stop-App.cmd](../Stop-App.cmd) | 双击停止入口；调用 scripts/stop-stack.ps1 结束本项目服务。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/启动真实前端.bat](../frontend/启动真实前端.bat) | 真实前端启动辅助包装；先审目标脚本和模式。 | 从文件顶部的参数、配置或入口流程开始 |
+| [frontend/打开前端.bat](../frontend/打开前端.bat) | 打开前端的辅助包装；不是 React 源码。 | 从文件顶部的参数、配置或入口流程开始 |
 | [backend/native/build_fastdds_transport.cmd](../backend/native/build_fastdds_transport.cmd) | 调用本机 C++ 工具链构建 Python 使用的 Fast-DDS 传输 DLL。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/eslint.config.js](../frontend/eslint.config.js) | 配置 TypeScript、React Hooks 与热更新相关的静态检查规则。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/index.html](../frontend/index.html) | 浏览器 HTML 入口；提供 React 挂载节点并加载 src/main.tsx。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/output/camera-debug/inspect-record.mjs](../frontend/output/camera-debug/inspect-record.mjs) | 保留的录制页面浏览器诊断脚本；用于调查相机预览，非应用启动入口。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/scripts/serve-dist.mjs](../frontend/scripts/serve-dist.mjs) | 用本地 HTTP 服务提供构建后的 dist 文件，并处理前端路由回退。 | `safePath`、`sendFile` |
 | [frontend/scripts/visual-check.mjs](../frontend/scripts/visual-check.mjs) | 启动预览并用 Playwright 检查页面与截图；用于人工界面核对。 | `wait`、`waitForServer` |
 | [frontend/vite.config.ts](../frontend/vite.config.ts) | 配置 Vite 构建分包、开发端口和 Vitest 的 jsdom 测试环境。 | 从文件顶部的参数、配置或入口流程开始 |
@@ -249,6 +314,7 @@
 | [scripts/start-hal.ps1](../scripts/start-hal.ps1) | 部署候选 HAL 二进制和依赖 DLL，绑定 HKVL 端口、注入力配置并启动健康检查。 | `Stop-ProcessTree`、`Stop-HalRuntimeProcessTrees`、`Promote-HalCandidate`、`Copy-RuntimeDllIfNewer`、`Resolve-HkvlBoundPort` |
 | [scripts/start-stack-dds.ps1](../scripts/start-stack-dds.ps1) | 设置 DDS 域和发现范围，重启本项目 HAL 与后端服务。 | `Stop-RepoProcessByPattern` |
 | [scripts/start-stack.ps1](../scripts/start-stack.ps1) | 按顺序启动 HAL、后端和前端，并管理同项目旧进程及日志。 | `Stop-ProcessTree`、`Stop-BackendProcessTrees` |
+| [scripts/start-ui.ps1](../scripts/start-ui.ps1) | 无 HAL 依赖快速拉起前端界面；复用已健康的前后端进程并打开浏览器。 | `Test-HttpOk`、`Ensure-Backend`、`Ensure-Frontend`、`Open-AppBrowser` |
 | [scripts/stop-stack.ps1](../scripts/stop-stack.ps1) | 查找并停止本项目后端、HAL、夹爪 worker 与前端相关进程树。 | `Stop-ProcessTree`、`Stop-BackendProcessTrees`、`Stop-HalRuntimeProcessTrees` |
 | [scripts/verify-hal-native-teleop-report.ps1](../scripts/verify-hal-native-teleop-report.ps1) | 离线校验已有遥操作验收 JSON，检查轴诊断、零停、主手和夹爪等证据。 | `Add-Failure`、`As-Array`、`Has-Value`、`Number-Value`、`Classify-AxisDiagnostic` |
 
@@ -264,14 +330,13 @@
 | [frontend/tsconfig.json](../frontend/tsconfig.json)、[tsconfig.app.json](../frontend/tsconfig.app.json)、[tsconfig.node.json](../frontend/tsconfig.node.json) | TypeScript 项目引用与浏览器/构建配置。 |
 | [mypy.ini](../mypy.ini) | 仓库级 Python 类型检查配置。 |
 | [HKVL 帧样本](../hal/tests/fixtures/hkvl_active_v1_frames.hex) | 力协议测试用十六进制数据，不是可执行代码。 |
-| [frontend/public](../frontend/public)、[frontend/src/assets](../frontend/src/assets) | 图标与图片资源。 |
-| [frontend/output](../frontend/output) | 历史截图与调试产物；其中 inspect-record.mjs 已在上表单独说明。 |
-| [app-main-DKFfP-X-.js](../app-main-DKFfP-X-.js) | 压缩构建产物，阅读对应 frontend/src 源码。 |
-| [.specify](../.specify) | 规格工作流、模板和扩展脚本，保留工具自身说明。 |
+| [frontend/public](../frontend/public) | 浏览器静态资源；当前仅 `favicon.svg` 被 `index.html` 引用。 |
+| [首页与设置页后端测试计划](archive/HOME_SETTINGS_TEST_PLAN.md) | 首页与设置页的接口、遥测和硬件默认值验收范围。 |
+| [docs/archive/ui-redesign](archive/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
-| [AGENTS.md](../AGENTS.md)、[claude.md](../claude.md) | 项目协作约定；本次保留原有本地语言要求。 |
+| [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md) | 项目协作约定与 Claude Code 导入入口。 |
 | [backend/vendor/jodell/README.md](../backend/vendor/jodell/README.md) | Jodell SDK 安装位置说明。 |
-| [docs/superpowers](superpowers) | 历史设计和实施计划，可辅助理解原因；不能代替当前实现。 |
-| [CONTROL_TELEOP_REFERENCE_VERIFIED.md](../CONTROL_TELEOP_REFERENCE_VERIFIED.md) | 控制/遥操作参考核对记录。 |
+| [docs/archive/superpowers](archive/superpowers) | 历史设计和实施计划，可辅助理解原因；不能代替当前实现。 |
+| [CONTROL_TELEOP_REFERENCE_VERIFIED.md](archive/CONTROL_TELEOP_REFERENCE_VERIFIED.md) | 控制/遥操作参考核对记录。 |
 | [docs/dds-bridge.md](dds-bridge.md)、[hal/README.md](../hal/README.md) | DDS 与硬件边界的现有说明，结合源码读取。 |
 | 本地未跟踪目录、虚拟环境、node_modules、vendor 二进制和其他工作树 | 不属于本次自有源码注释范围，原内容保留。 |

@@ -17,7 +17,6 @@ set BUILD=%REPO%build
 set SRC=%REPO%src
 set INC=%REPO%include
 set FASTDDS_ROOT=F:\opt\ros\jazzy
-set LEISHINE_LIB=%REPO%vendor\leishine\lib\x64\LTDMC.lib
 rem /utf-8 keeps C++ Chinese comments and strings parsed consistently by MSVC.
 rem EPROSIMA_ALL_DYN_LINK imports Fast-DDS/Fast-CDR symbols from the ROS2 DLLs.
 set CXX_FLAGS=/nologo /utf-8 /std:c++20 /EHsc /MD /O2 /DAPPSTATION_ENABLE_VENDOR_SDKS=1 /DAPPSTATION_ENABLE_DDS=1 /DEPROSIMA_ALL_DYN_LINK /D_WIN32_WINNT=0x0601 /I "%INC%" /I "%FASTDDS_ROOT%\include" /I "%FASTDDS_ROOT%\include\fastrtps" /I "%FASTDDS_ROOT%\include\fastcdr"

@@ -29,7 +29,7 @@ backend/.venv/Scripts/python.exe -m pytest backend/tests/test_hal_source_contrac
 
 - 上述源码/协议测试不等同于 C++ 编译或设备验收。
 - `hal/build_hal.cmd` 包含 `ForceCoreTests` 编译运行和后续构建步骤。执行前读取整个脚本，确认 MSVC、SDK、Fast-DDS 路径及二进制输出；不要覆盖正在使用的服务二进制。
-- `hal/CMakeLists.txt` 提供 `APPSTATION_ENABLE_VENDOR_SDKS` 和 `APPSTATION_ENABLE_DDS` 开关。需要无 SDK 骨架验证时显式关闭相应开关并使用独立构建目录；不要将关闭依赖的编译成功表述成真实 DDS/设备验证。
+- `hal/CMakeLists.txt` 提供 `APPSTATION_ENABLE_VENDOR_SDKS` 和 `APPSTATION_ENABLE_DDS` 开关。显式关闭相应开关并使用独立构建目录时，可单独构建 `appstation_hal_core`、`JodellGripperWorker` 以及不依赖 DDS 的离线测试目标（`MotionExecutorTests`、`GripperFeedbackTests`、`GripperIsolationTests`）；缺少 Fast-DDS 头文件时 `HalServer` 会因直接包含 `fastcdr/Cdr.h` 在编译阶段失败。不要将关闭依赖的编译成功表述成完整 `HalServer` 或真实 DDS/设备验证。
 - 当前 CMake 文件未注册 `ForceCoreTests` 的 CTest 目标；不得声称 `ctest` 已运行它。若构建系统变化，重新检查实际目标。
 - 有实机授权时再按操作范围完成连接、状态及必要动作验收；没有条件时准确列出尚未验证的路径，不修改保护逻辑迁就环境。
 

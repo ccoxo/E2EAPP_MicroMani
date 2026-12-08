@@ -38,7 +38,6 @@ __MACOSX/
 !.agents/skills/micromani-frontend/
 !.agents/skills/micromani-backend/
 !.agents/skills/micromani-hal/
-.agents/skills/speckit-git-*/
 
 # C++ build output
 hal/build/
@@ -85,12 +84,8 @@ cc_data_collection/
 /tmp_debug_connect/
 /tmp_debug_connect_ctx/
 
-# Keep the reviewed design and change record, not generated frontend artifacts.
+# Local frontend output and maintenance scripts.
 /frontend/output/*
-!/frontend/output/ui-redesign/
-/frontend/output/ui-redesign/*
-!/frontend/output/ui-redesign/DESIGN.md
-!/frontend/output/ui-redesign/SESSION_SUMMARY.md
 /frontend/scripts/find-lines.py
 /frontend/scripts/fix-dash-antd*.py
 /frontend/scripts/patch-*.py

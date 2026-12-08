@@ -97,7 +97,7 @@ flowchart LR
 | 时间戳 | Unix 时间用于跨界面显示；单调时钟用于间隔、对齐和超时 | [dds_types.py](../backend/hal_client/dds_types.py)、[dataset_recorder.py](../backend/services/dataset_recorder.py) |
 | 测试与真实设备 | `make_hal_client` 选择 test 替身或 real DDS；前端还单独有 mockMode | [app.py](../backend/app.py)、[API](../frontend/src/api/index.ts) |
 | 多入口共享遥操作 | 连接界面与录制有独立来源标识，停止一个来源不必然停止其余来源 | [teleop_mapping.py](../backend/services/teleop_mapping.py) |
-| 当前实现与历史设计 | `docs/superpowers/` 是各次变更的设计/计划；现状以源码及测试为准 | [SOURCE_INDEX.md](SOURCE_INDEX.md) |
+| 当前实现与历史设计 | [历史设计与实施计划](archive/superpowers/) 记录各次变更的背景，现状以源码及测试为准 | [SOURCE_INDEX.md](SOURCE_INDEX.md) |
 
 ## 5. 查找方法和验证命令
 
@@ -123,9 +123,8 @@ npm --prefix frontend test
 ## 6. 哪些文件先不展开
 
 - `frontend/node_modules/`、Python 虚拟环境、`hal/vendor/` 是安装依赖；不做逐文件注释。
-- 根目录 `app-main-DKFfP-X-.js` 是构建压缩产物，应回到 `frontend/src/` 阅读源码。
+- 前端页面和状态逻辑见 [frontend/src/](../frontend/src/)。
 - JSON 配置、锁文件、图片、二进制及 `hal/tests/fixtures/` 数据不插入注释，避免改变格式；作用见完整索引的补充表。
-- `.specify/` 是规格工作流和扩展脚本，不参与运行时业务；保留原有说明。
 - `codex-provider-sync/`、`paper/`、根目录 `output/` 为本地未跟踪内容，未纳入本次项目源码注释。其他工作树也未批量修改。
 - [accept-hal-native-teleop.ps1](../scripts/accept-hal-native-teleop.ps1) 和 [diagnose-teleop-latency.ps1](../scripts/diagnose-teleop-latency.ps1) 已停用，执行会抛出迁移说明；[verify-hal-native-teleop-report.ps1](../scripts/verify-hal-native-teleop-report.ps1) 仍是离线报告校验工具。
 

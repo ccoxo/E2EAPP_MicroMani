@@ -25,7 +25,6 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(moduleId: string) {
-          if (moduleId.includes('node_modules/antd') || moduleId.includes('node_modules/@ant-design')) return 'antd'
           if (moduleId.includes('node_modules')) return 'vendor'
           return undefined
         },
